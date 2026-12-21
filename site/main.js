@@ -52,11 +52,6 @@ document.querySelectorAll('.demo').forEach((link) => {
     e.preventDefault();
     const title = link.closest('article').querySelector('h3').textContent;
     dialog.querySelector('h3').textContent = title;
-    if (link.id === 'simulation') {
-      dialog.showModal();
-      showSimulation(dialog);
-      return;
-    }
     const media = document.createElement('video');
     media.controls = media.playsInline = media.autoplay = true;
     media.src = link.href;
@@ -69,9 +64,9 @@ dialog.onclick = (e) => {
   if (e.target === dialog) dialog.close();
 };
 dialog.onclose = () => {
-  const media = dialog.lastElementChild;
-  media.pause?.();
-  media.remove();
+  const video = dialog.querySelector('video');
+  video.pause();
+  video.remove();
 };
 
 const statusText = document.querySelector('[role=status]');

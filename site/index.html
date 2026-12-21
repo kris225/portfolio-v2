@@ -26,7 +26,6 @@
         document.documentElement.dataset.theme = localStorage.getItem('kg-theme') || 'light';
       } catch {}
     </script>
-    <script defer src="simulation.js"></script>
     <script defer src="main.js"></script>
     <script defer src="knot.js"></script>
   </head>
@@ -101,8 +100,7 @@
           <p class="eyebrow">Software Engineer</p>
           <h1>Krishna<br />Gundimeda<span>.</span></h1>
           <p class="lede">
-            I build Java reporting services, Python data pipelines, and AI tools that help teams explore
-            enterprise data in plain language.
+            I build on Java, Stencil/React/Angular web components, Python data pipelines, and AI tools that help enterprises.
           </p>
           <div class="actions">
             <a class="primary" href="mailto:gkrishnaprabhat@gmail.com"
@@ -128,15 +126,7 @@
         <h2>Experience<span>.</span></h2>
         <details open>
           <summary>
-            <svg class="company" viewBox="0 0 52 52" aria-hidden="true">
-              <circle cx="26" cy="26" r="25" fill="#cc092f" />
-              <path
-                d="M2 31Q8 34 13 23C18 9 19 33 26 33S34 9 39 23Q44 34 50 31"
-                fill="none"
-                stroke="white"
-                stroke-width="3.5"
-              />
-            </svg>
+            <img class="company" src="logos/broadcom.png" width="54" height="54" alt="" />
             <div>
               <h3>Broadcom</h3>
               <p>Frontend &amp; AI Engineer <span>via Futurist Global</span></p>
@@ -167,10 +157,10 @@
         </details>
         <details>
           <summary>
-            <div class="company goldman" aria-hidden="true">Goldman<br />Sachs</div>
+            <img class="company" src="logos/goldman-sachs.png" width="54" height="54" alt="" />
             <div>
               <h3>Goldman Sachs</h3>
-              <p>STEM Intern <span>· Middle Office, CD Operations</span></p>
+              <p>STEM Intern <span class="team">Middle Office, CD Operations</span></p>
             </div>
             <div class="place">
               <p>Jan 2024 — Jun 2024</p>
@@ -233,9 +223,6 @@
               planet’s orbit shifts between stable and chaotic paths.
             </p>
             <small>Python · NumPy · Matplotlib</small>
-            <a class="demo" id="simulation" href="#simulation"
-              >View simulation <svg><use href="#arrow" /></svg
-            ></a>
           </article>
         </div>
       </section>
