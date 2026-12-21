@@ -2,130 +2,14 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content" />
-    <meta name="theme-color" content="#111213" />
-    <meta
-      name="description"
-      content="Explore Krishna Gundimeda’s software engineering résumé with slash commands."
-    />
     <title>Krishna Gundimeda — Résumé CLI</title>
-    <link rel="icon" href="icon.svg" />
-    <link rel="preload" as="font" type="font/woff2" href="fonts/mono.woff2" crossorigin />
-    <link rel="stylesheet" href="style.css" />
-    <script defer src="art.js"></script>
-    <script defer src="terminal.js"></script>
+    <link rel="canonical" href="https://kris225.github.io/portfolio-v2/" />
+    <script>
+      location.replace('../' + location.search + location.hash);
+    </script>
+    <noscript><meta http-equiv="refresh" content="0; url=../" /></noscript>
   </head>
   <body>
-    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
-      <symbol id="open" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" /></symbol>
-      <symbol id="download" viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M3 15v5h18v-5" /></symbol>
-      <symbol id="return" viewBox="0 0 24 24"><path d="M21 5v10H4m5-5-5 5 5 5" /></symbol>
-      <symbol id="right" viewBox="0 0 24 24"><path d="m8 4 8 8-8 8" /></symbol>
-      <symbol id="back" viewBox="0 0 24 24"><path d="M21 12H3m7-7-7 7 7 7" /></symbol>
-      <symbol id="work" viewBox="0 0 24 24">
-        <rect x="2" y="7" width="20" height="14" rx="2" />
-        <path d="M8 7V3h8v4M2 12q10 4 20 0m-10 0v3" />
-      </symbol>
-      <symbol id="folder" viewBox="0 0 24 24">
-        <path d="M2 5q0-1 2-1h5l3 3h8q2 0 2 2v9q0 2-2 2H4q-2 0-2-2Z" />
-      </symbol>
-      <symbol id="code" viewBox="0 0 24 24"><path d="m6 7-5 5 5 5M18 7l5 5-5 5M14 3l-4 18" /></symbol>
-      <symbol id="cap" viewBox="0 0 24 24"><path d="m1 9 11-5 11 5-11 5Z M5 11v6l7 3 7-3v-6m3 0v6" /></symbol>
-      <symbol id="cert" viewBox="0 0 24 24">
-        <circle cx="12" cy="9" r="7" />
-        <path d="m7 14-1 8 6-3 6 3-1-8" />
-      </symbol>
-      <symbol id="mail" viewBox="0 0 24 24">
-        <rect x="2" y="5" width="20" height="14" rx="2" />
-        <path d="m2 6 10 7 10-7" />
-      </symbol>
-      <symbol id="clock" viewBox="0 0 24 24">
-        <circle cx="12" cy="12" r="9.5" />
-        <path d="M12 6v6l4 2" />
-      </symbol>
-    </svg>
-    <header>
-      <div class="bar">
-        <button type="button" class="brand" data-run="about" aria-label="Résumé home">
-          <img src="icon.svg" alt="" width="30" height="30" />resume.cli
-        </button>
-        <span class="location"
-          ><svg><use href="#clock" /></svg>Hyderabad, IN <time></time
-        ></span>
-        <a id="pdf" href="../resume.pdf" download="Krishna-Gundimeda-Resume.pdf"
-          ><svg><use href="#download" /></svg>Download PDF</a
-        >
-      </div>
-    </header>
-    <main>
-      <section id="home">
-        <p class="shell"><b>krishna</b><span>@</span><b>portfolio</b> <em>~</em> <strong>$</strong> whoami</p>
-        <h1 aria-label="Krishna Gundimeda">
-          <canvas id="name" aria-hidden="true">Krishna Gundimeda</canvas>
-        </h1>
-        <p class="role">Software Engineer<span class="cursor" aria-hidden="true"></span></p>
-        <p class="intro">
-          I build on Java, Stencil/React/Angular web components, Python data pipelines, and AI tools that help
-          enterprises.
-        </p>
-        <h2 class="label">Quick commands</h2>
-        <nav id="quick" aria-label="Quick commands"></nav>
-        <noscript>Enable JavaScript to explore commands, or download the PDF above.</noscript>
-      </section>
-      <section id="result" hidden>
-        <div class="row">
-          <button data-run="about" class="back">
-            <svg><use href="#back" /></svg>Home
-          </button>
-          <span class="shell"><em>~</em> <strong>$</strong> <span id="route"></span></span>
-        </div>
-        <div id="output" tabindex="-1"></div>
-      </section>
-    </main>
-    <footer>
-      <div class="dock">
-        <div id="menu" hidden role="listbox" aria-label="Commands"></div>
-        <form id="prompt" role="search">
-          <button type="button" id="toggle" aria-label="Show commands" title="Show commands (/)">
-            <svg><use href="#right" /></svg>
-          </button>
-          <input
-            id="command"
-            role="combobox"
-            aria-controls="menu"
-            aria-expanded="false"
-            aria-autocomplete="list"
-            aria-label="Enter a command"
-            placeholder="Type / to explore commands"
-            autocomplete="off"
-            autocorrect="off"
-            autocapitalize="off"
-            spellcheck="false"
-            maxlength="90"
-          />
-          <button type="submit" id="run" aria-label="Run command">
-            Enter<svg><use href="#return" /></svg>
-          </button>
-        </form>
-        <div class="foot">
-          <span id="hints"
-            ><button data-run="help"><kbd>/</kbd> Help</button> <span><kbd>↑</kbd><kbd>↓</kbd> History</span>
-            <span><kbd>Tab</kbd> Complete</span></span
-          >
-          <div>
-            <a target="_blank" rel="noopener" href="https://github.com/kris225"
-              >GitHub <svg><use href="#open" /></svg
-            ></a>
-            <a target="_blank" rel="noopener" href="https://www.linkedin.com/in/krishna-prabhat-gundimeda/"
-              >LinkedIn <svg><use href="#open" /></svg
-            ></a>
-            <a href="mailto:gkrishnaprabhat@gmail.com"
-              >Email <svg><use href="#open" /></svg
-            ></a>
-          </div>
-        </div>
-        <span id="status" class="sr" role="status"></span>
-      </div>
-    </footer>
+    <a href="../">Open Krishna Gundimeda’s interactive résumé</a>
   </body>
 </html>

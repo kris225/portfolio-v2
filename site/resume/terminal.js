@@ -42,14 +42,14 @@ const pages = {
       'Winner · Broadcom Clarity AI Hackathon',
       'I built a Java CLI that answers AI agent queries with passages from cached documentation. It uses semantic chunks, Vertex AI’s text-embedding-005 and cosine similarity to find relevant passages. It also summarizes chat history and tracks token costs.',
       'Java · Python · Vertex AI',
-      '../report.mp4',
+      'report.mp4',
     ],
     [
       'Reportly for Clarity PPM',
       'Winner · Broadcom ValueOps AI Hackathon',
       'I built an agent workflow that turns a natural-language request into a Jaspersoft report. It retrieves enterprise data and generates a React interface to display the results.',
       'Python · Google ADK · Vertex AI · React',
-      '../caghack.mp4',
+      'caghack.mp4',
     ],
     [
       'Binary Star System Simulation',
@@ -113,7 +113,7 @@ const pages = {
     [
       'Online',
       '',
-      '<a href="https://github.com/kris225">GitHub ↗</a> · <a href="https://www.linkedin.com/in/krishna-prabhat-gundimeda/">LinkedIn ↗</a> · <a href="../">Portfolio ↗</a>',
+      '<a href="https://github.com/kris225">GitHub ↗</a> · <a href="https://www.linkedin.com/in/krishna-prabhat-gundimeda/">LinkedIn ↗</a> · <a href="portfolio.html">Portfolio ↗</a>',
     ],
   ],
 };
@@ -360,9 +360,16 @@ document.addEventListener('keydown', (e) => {
 function restore() {
   input.value = '';
   dismiss();
+  // Keep bookmarks to the previous portfolio's sections usable.
+  if (location.hash === '#blogs') {
+    location.replace('portfolio.html#blogs');
+    return;
+  }
   let route = 'about';
   try {
-    route = decodeURIComponent(location.hash.slice(2)) || route;
+    const hash = decodeURIComponent(location.hash.replace(/^#\/?/, ''));
+    if (hash === 'jobs') route = 'experience';
+    else if (hash && hash !== 'top') route = hash;
   } catch {}
   display(route);
 }
